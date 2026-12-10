@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/*
+ * lockin. design tokens.
+ * Components use these through Tailwind names (bg-surface, text-ink-muted, rounded-card…),
+ * never raw hex values, so the whole look can be tuned here.
+ *
+ * The world: a calm, bright study desk. A soft grey ground, white grouped wells instead of
+ * bordered cards, one electric blue for "now" and for the action you take next, and subject
+ * colours doing the data work. A dark theme swaps the same tokens (see [data-theme="dark"]).
+ */
+@theme {
+  /* type: SF on Apple devices, Inter everywhere else */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Light is the default theme; [data-theme="dark"] below swaps every colour token.
+     Surfaces: a soft grey ground with white wells on it, the way grouped lists look on Apple platforms. */
+  --color-canvas: #f5f5f7;
+  --color-sidebar: #ececf0;
+  --color-surface: #ffffff;
+  --color-raised: #ffffff;
+  --color-hover: #ececf0;
+  --color-line: #e2e2e7;
+  --color-line-strong: #cfcfd6;
+
+  /* text: secondary and tertiary labels still clear 4.5:1 on the ground and on wells */
+  --color-ink: #1d1d1f;
+  --color-ink-muted: #5c5c63;
+  --color-ink-faint: #6e6e76;
+
+  /* accent: electric blue. `accent` is the fill (white text passes AA on it),
+     `now` is the line for the present moment, `accent-ink` is blue text. */
+  --color-accent: #0a66d8;
+  --color-accent-hover: #0a5cc4;
+  --color-accent-ink: #0a5fcf;
+  --color-now: #0a7aff;
+
+  /* text on a solid subject-coloured block */
+  --color-on-solid: #ffffff;
+  /* dims the part of a timeline that is already in the past */
+  --color-shade: rgb(0 0 0 / 0.035);
+  /* the sliding thumb of a segmented control, and the scrim behind dialogs */
+  --color-thumb: #ffffff;
+  --color-scrim: rgb(20 20 28 / 0.22);
+
+  /* status (text-safe on white) */
+  --color-ok: #157a52;
+  --color-warn: #a15f00;
+  --color-danger: #c9302a;
+
+  /* subject palette: the data colours — distinct at a glance, deep enough for a light ground */
+  --color-subject-1: #3a7bec;
+  --color-subject-2: #14a08b;
+  --color-subject-3: #d4901a;
+  --color-subject-4: #e05a4b;
+  --color-subject-5: #8a63e8;
+  --color-subject-6: #5ea83a;
+  --color-subject-7: #d0599f;
+  --color-subject-8: #3d9cc0;
+
+  --radius-card: 18px;
+  --radius-control: 10px;
+
+  --shadow-pop:
+    0 0 0 1px rgb(0 0 0 / 0.05), 0 24px 60px -18px rgb(0 0 0 / 0.22), 0 4px 14px -2px rgb(0 0 0 / 0.08);
+  --shadow-lift: 0 0 0 1px rgb(0 0 0 / 0.05), 0 6px 18px -8px rgb(0 0 0 / 0.18);
+
+  /* motion: exponential deceleration for arrivals, Apple's sheet curve for overlays */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+  --animate-fade-in: fade-in 220ms var(--ease-out) both;
+  --animate-fade-out: fade-out 160ms var(--ease-in) both;
+  --animate-pop-in: pop-in 380ms var(--ease-sheet) both;
+  --animate-pop-out: pop-out 170ms var(--ease-in) both;
+  --animate-slide-up: slide-up 420ms var(--ease-sheet) both;
+  --animate-slide-down: slide-down 220ms var(--ease-in) both;
+  --animate-drawer-in: drawer-in 380ms var(--ease-sheet) both;
+  --animate-rise-in: rise-in 560ms var(--ease-out) both;
+  --animate-reveal-x: reveal-x 900ms var(--ease-out) both;
+  --animate-grow-y: grow-y 700ms var(--ease-out) both;
+  --animate-grow-x: grow-x 800ms var(--ease-out) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-draw: draw 360ms var(--ease-out) both;
+  --animate-pulse-now: pulse-now 2.4s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(var(--motion-rise)) scale(var(--motion-scale)); filter: blur(var(--motion-blur)); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes pop-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: scale(var(--motion-scale-out)); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(var(--motion-sheet)); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-down {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(calc(var(--motion-sheet) / 2)); }
+  }
+  @keyframes drawer-in {
+    from { transform: translateX(var(--motion-drawer)); }
+    to { transform: none; }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(var(--motion-rise)); filter: blur(var(--motion-blur)); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes reveal-x {
+    from { clip-path: inset(0 var(--motion-reveal) 0 0 round 12px); }
+    to { clip-path: inset(0 0 0 0 round 12px); }
+  }
+  @keyframes grow-y {
+    from { transform: scaleY(var(--motion-grow)); }
+    to { transform: none; }
+  }
+  @keyframes grow-x {
+    from { transform: scaleX(var(--motion-grow)); }
+    to { transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pulse-now {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0; transform: scale(2.4); }
+  }
+}
+
+/* Dark theme: the same roles, re-valued for a near-black ground. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #09090b;
+  --color-sidebar: #0d0d10;
+  --color-surface: #131316;
+  --color-raised: #1b1b20;
+  --color-hover: #222228;
+  --color-line: #26262d;
+  --color-line-strong: #363640;
+  --color-ink: #f2f2f5;
+  --color-ink-muted: #a3a3ad;
+  --color-ink-faint: #82828d;
+  --color-accent: #1f6fe5;
+  --color-accent-hover: #2b7cf3;
+  --color-accent-ink: #78afff;
+  --color-now: #4d97ff;
+  --color-on-solid: #09090b;
+  --color-shade: rgb(0 0 0 / 0.3);
+  --color-thumb: #2c2c33;
+  --color-scrim: rgb(0 0 0 / 0.55);
+  --mix-done: 78%;
+  --color-ok: #3cc48f;
+  --color-warn: #f0b24a;
+  --color-danger: #f26a63;
+  --color-subject-1: #6ea4ff;
+  --color-subject-2: #47c6b2;
+  --color-subject-3: #ebb253;
+  --color-subject-4: #f27f72;
+  --color-subject-5: #ad90f7;
+  --color-subject-6: #93cf6f;
+  --color-subject-7: #e68dc8;
+  --color-subject-8: #80c1d8;
+  --shadow-pop:
+    inset 0 1px 0 rgb(255 255 255 / 0.05), 0 24px 60px -18px rgb(0 0 0 / 0.8), 0 4px 14px -2px rgb(0 0 0 / 0.45);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -10px rgb(0 0 0 / 0.7);
+}
+
+/* Distances live in variables so reduced motion can zero them while keeping fades. */
+:root {
+  /* how solid a finished session block is: fully solid on light, a touch softer on dark */
+  --mix-done: 100%;
+  --motion-rise: 10px;
+  --motion-blur: 6px;
+  --motion-scale: 0.965;
+  --motion-scale-out: 0.98;
+  --motion-sheet: 36px;
+  --motion-drawer: -100%;
+  --motion-reveal: 100%;
+  --motion-grow: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-rise: 0px;
+    --motion-blur: 0px;
+    --motion-scale: 1;
+    --motion-scale-out: 1;
+    --motion-sheet: 0px;
+    --motion-drawer: 0%;
+    --motion-reveal: 0%;
+    --motion-grow: 1;
+  }
+  .animate-pulse-now,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+    caret-color: var(--color-now);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-now);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-now) 26%, transparent);
+    color: var(--color-ink);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-line-strong);
+  }
+  input::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  [data-theme="dark"] input::-webkit-calendar-picker-indicator {
+    filter: invert(0.85);
+  }
+}
+
+@layer utilities {
+  /* Large-title typography, Apple style: tight tracking, display cut. */
+  .text-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+    line-height: 1.05;
+  }
+  /* Sibling stagger: set --i on each item; capped so long lists never wait. */
+  .stagger {
+    animation-delay: calc(min(var(--i, 0), 10) * 38ms);
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(100deg, var(--color-hover) 30%, color-mix(in srgb, var(--color-hover) 40%, var(--color-surface)) 50%, var(--color-hover) 70%);
+    background-size: 220% 100%;
+  }
+  /* Press feedback on anything clickable that opts in. */
+  .pressable {
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out), opacity 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+  .pressable:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 80ms;
+  }
+}
+
+/* React Flow, tuned to the lockin. palette */
+.react-flow.lockin-flow {
+  --xy-background-color: var(--color-surface);
+  --xy-edge-stroke: var(--color-line-strong);
+  --xy-controls-button-background-color: var(--color-raised);
+  --xy-controls-button-background-color-hover: var(--color-hover);
+  --xy-controls-button-color: var(--color-ink-muted);
+  --xy-controls-button-border-color: var(--color-line);
+  --xy-node-background-color: transparent;
+  --xy-node-border: none;
+  --xy-node-boxshadow-selected: none;
+}
+.react-flow__node-task { padding: 0; border: 0; background: transparent; }
+.react-flow__edge-path { transition: stroke 200ms var(--ease-out), stroke-width 200ms var(--ease-out); }
+.react-flow__controls { border: 0; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-lift); }
+
+/* While the theme is switching, colours change instantly instead of each element animating on its own. */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}

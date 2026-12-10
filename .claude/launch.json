@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "/Users/sam/Desktop/dms/backend/.venv/bin/uvicorn",
+      "runtimeArgs": ["app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000", "--app-dir", "/Users/sam/Desktop/dms/backend"],
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/sam/Desktop/dms/frontend", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Runtime dependencies. Python 3.9+.
+fastapi>=0.115,<0.130
+uvicorn[standard]>=0.30,<0.40
+SQLAlchemy>=2.0,<2.1
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+alembic>=1.13,<2
+# IANA time zone data for zoneinfo on systems without it (e.g. Windows).
+tzdata>=2024.1
